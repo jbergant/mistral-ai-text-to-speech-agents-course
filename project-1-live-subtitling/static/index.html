@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Subtitling — Voxtral STT</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Live Subtitling</h1>
+            <p class="subtitle">Powered by Voxtral Realtime STT</p>
+        </header>
+
+        <div class="controls">
+            <button id="btn-start" class="btn btn-start">Start</button>
+            <button id="btn-stop" class="btn btn-stop" disabled>Stop</button>
+            <button id="btn-clear" class="btn btn-secondary">Clear</button>
+
+            <div class="settings">
+                <label for="latency">Latency:</label>
+                <select id="latency">
+                    <option value="fast">Fast (240ms)</option>
+                    <option value="balanced" selected>Balanced (480ms)</option>
+                    <option value="accurate">Accurate (2.4s)</option>
+                </select>
+            </div>
+
+            <span id="status" class="status status-idle">Idle</span>
+        </div>
+
+        <div class="subtitle-area">
+            <div id="live-text" class="live-text"></div>
+        </div>
+
+        <div class="transcript-area">
+            <h2>Transcript</h2>
+            <div id="transcript" class="transcript"></div>
+        </div>
+
+        <div class="export-controls">
+            <button id="btn-copy" class="btn btn-secondary">Copy</button>
+            <button id="btn-download" class="btn btn-secondary">Download .txt</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <section class="file-transcription">
+            <h2>File Transcription</h2>
+            <p class="section-desc">Upload a pre-recorded audio file for offline transcription with speaker diarization and word timestamps.</p>
+
+            <div class="file-controls">
+                <input type="file" id="audio-file" accept="audio/*">
+                <div class="file-options">
+                    <label><input type="checkbox" id="opt-diarize"> Speaker diarization</label>
+                    <label><input type="checkbox" id="opt-word-timestamps"> Word timestamps</label>
+                </div>
+                <div class="file-options">
+                    <label for="context-bias">Context bias:</label>
+                    <input type="text" id="context-bias" placeholder="e.g. Mistral, Voxtral, PCM" style="background:#222;color:#e0e0e0;border:1px solid #444;border-radius:4px;padding:0.35rem 0.5rem;font-size:0.85rem;width:250px;">
+                </div>
+                <button id="btn-transcribe" class="btn btn-start">Transcribe</button>
+                <span id="file-status" class="status status-idle"></span>
+            </div>
+
+            <div id="file-result" class="file-result"></div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

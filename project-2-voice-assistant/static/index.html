@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant — Mistral AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Voice Assistant</h1>
+            <p class="subtitle">Speak a question, hear the answer</p>
+        </header>
+
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <label for="preset">Persona:</label>
+                <select id="preset">
+                    <option value="helper">General Helper</option>
+                    <option value="tutor">Technical Tutor</option>
+                    <option value="course">Course Q&A</option>
+                    <option value="sarcastic">Sarcastic Dev</option>
+                </select>
+            </div>
+
+            <div class="toolbar-group">
+                <label for="voice">Voice:</label>
+                <select id="voice">
+                    <option value="">Loading...</option>
+                </select>
+            </div>
+
+            <button id="btn-clone" class="btn btn-small">Clone Voice</button>
+            <input type="file" id="clone-input" accept="audio/*" hidden>
+
+            <button id="btn-clear" class="btn btn-small">Clear Chat</button>
+        </div>
+
+        <div id="conversation" class="conversation"></div>
+
+        <div class="input-area">
+            <div class="input-row">
+                <button id="btn-talk" class="btn-talk" title="Hold to speak">
+                    <span class="btn-talk-icon">🎤</span>
+                </button>
+                <input type="text" id="message-input" class="message-input" placeholder="Hold mic to speak, or type here..." />
+                <button id="btn-send" class="btn btn-send">Send</button>
+            </div>
+            <div class="input-status">
+                <span id="state-badge" class="state-badge state-idle">Idle</span>
+                <button id="btn-stop-audio" class="btn btn-small btn-stop-audio" hidden>Stop Speaking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
