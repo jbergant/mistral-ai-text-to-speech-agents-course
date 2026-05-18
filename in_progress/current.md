@@ -1,3 +1,15 @@
+# Retired
+
+This file is no longer the source of truth.
+
+- **Course progress** (modules, labs, assignments, translations) → `/progress.md`
+- **Session log** (what was done, what's next) → `/logs/session-log.md`
+- **Technical decisions** → `/docs/decisions.md`
+
+---
+
+_Historical content preserved below for reference._
+
 # Course Progress: Build with Mistral AI
 
 ## Status: In Progress
