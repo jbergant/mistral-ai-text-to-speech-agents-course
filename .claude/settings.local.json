@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mistral.ai)",
+      "WebFetch(domain:docs.mistral.ai)",
+      "WebFetch(domain:www.datacamp.com)",
+      "WebFetch(domain:www.udemy.com)",
+      "WebFetch(domain:medium.com)",
+      "Bash(npm create:*)",
+      "Bash(curl -s -X POST http://127.0.0.1:8765/api/process-image -F file=@/tmp/test_homework.png -F mode=walkthrough -F reading_level=medium)"
+    ]
+  }
+}
