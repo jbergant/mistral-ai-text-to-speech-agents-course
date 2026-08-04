@@ -1,47 +1,32 @@
-# Free Plan Guide
+# Plans and Limits Guide
 
-Everything in this course runs on Mistral's **Experiment** (free) plan. No credit card required.
+Mistral controls its plans, prices, and rate limits, and changes them over time. This guide does
+not restate them — check the current sources:
 
-## What's included on the free plan
+- **Pricing**: [mistral.ai/pricing](https://mistral.ai/pricing/api/)
+- **Your limits**: log in at [console.mistral.ai](https://console.mistral.ai) — the Limits page
+  shows the exact numbers for your account.
+- **Tiers**: [Mistral's admin docs](https://docs.mistral.ai/admin/user-management-finops/tier)
+  describe the available modes. As of 2026-08-04 they describe a free mode with included monthly
+  usage; the exact limits are published only inside your console.
 
-- All API endpoints: chat, streaming, function calling, vision, OCR, TTS, STT (realtime + offline), Agents API
-- 30+ built-in TTS voices
-- Voice cloning via `ref_audio` (inline, per-request)
-- Rate limited (see below)
+## If you hit a rate limit
 
-## Rate limits
+You'll get HTTP 429 or 503. Wait 2–3 seconds and retry. The scripts in this repo have built-in
+retry logic for this.
 
-| Limit | Value |
-|---|---|
-| Requests per second | ~1 RPS |
-| Requests per minute (per model) | ~2 RPM |
-| Tokens per minute | 500K |
-| Tokens per month | 1B |
+## Tips for staying within your limits
 
-When you hit a limit you'll get HTTP 429 or 503. Wait 2–3 seconds and retry. The scripts in this repo have built-in retry logic for this.
-
-## What requires a paid plan
-
-| Feature | Free | Paid |
-|---|---|---|
-| `ref_audio` voice cloning | ✅ | ✅ |
-| `voices.create()` persistent voices | ❌ | ✅ |
-| Higher rate limits (120+ RPM) | ❌ | ✅ |
-| Data not used for training | ❌ | ✅ |
-
-The only things you'll miss on the free plan are persistent named voices and higher throughput. For learning and prototyping, it covers everything.
-
-## Paid tier auto-upgrades
-
-Billing is pay-as-you-go. Tiers auto-upgrade at cumulative spend milestones: $20 → $100 → $500 → $2000. Each tier unlocks higher rate limits.
-
-## Tips for staying within free plan limits
-
-1. **Add a short sleep between script exercises**: if you're running all of Module 00's scripts back-to-back, add `time.sleep(2)` between them.
-2. **Don't run multiple server instances**: two instances of a voice project will both hit the API, doubling your request rate.
-3. **Use streaming for chat**: it gives better UX and doesn't cost more. Same tokens, just delivered incrementally.
-4. **Cache TTS output during development**: if you're testing the same sentence repeatedly, save the MP3 and re-play it instead of regenerating.
+1. **Add a short sleep between script exercises**: if you're running all of Module 00's scripts
+   back-to-back, add `time.sleep(2)` between them.
+2. **Don't run multiple server instances**: two instances of a voice project will both hit the
+   API, doubling your request rate.
+3. **Use streaming for chat**: it gives better UX and doesn't cost more. Same tokens, just
+   delivered incrementally.
+4. **Cache TTS output during development**: if you're testing the same sentence repeatedly, save
+   the MP3 and re-play it instead of regenerating.
 
 ## Checking your usage
 
-Log in at [console.mistral.ai](https://console.mistral.ai) → Usage to see real-time token and request counts.
+Log in at [console.mistral.ai](https://console.mistral.ai) → Usage to see real-time token and
+request counts.

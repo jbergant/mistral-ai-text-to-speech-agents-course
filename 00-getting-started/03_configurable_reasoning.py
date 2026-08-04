@@ -71,7 +71,7 @@ print("#" * 60)
 
 simple_prompt = "What is the capital of France?"
 
-for effort in ["none", "low", "high"]:
+for effort in ["none", "high"]:
     response, elapsed = call_with_reasoning(simple_prompt, effort)
     print_response(response, elapsed, effort)
     time.sleep(2)  # pause between API calls
@@ -90,7 +90,7 @@ the fox will eat the chicken, and the chicken will eat the grain.
 How does the farmer get everything across safely? Show your reasoning.
 """
 
-for effort in ["none", "low", "high"]:
+for effort in ["none", "high"]:
     response, elapsed = call_with_reasoning(complex_prompt, effort)
     print_response(response, elapsed, effort)
     print("\n" + "-" * 60)

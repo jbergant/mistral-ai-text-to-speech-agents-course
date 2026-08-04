@@ -73,7 +73,7 @@ the fox will eat the chicken, and the chicken will eat the grain.
 How does the farmer get everything across safely? Show your reasoning.
 """
 
-for effort in ["none", "low", "high"]:
+for effort in ["none", "high"]:
     response, elapsed = call_with_reasoning(complex_prompt, effort)
     print_response(response, elapsed, effort)
     print("\n" * 2)

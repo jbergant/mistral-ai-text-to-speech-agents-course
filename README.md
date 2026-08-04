@@ -1,11 +1,10 @@
 # Build with Mistral AI
 ## Voice, Vision, and Intelligent Agents
 
-> 6 real applications, built spec-first. Voxtral STT/TTS, voice cloning, OCR, Vision, and the Agents API. Everything runs on the **free plan**.
+> 6 real applications, built spec-first. Voxtral STT/TTS, voice cloning, OCR, Vision, and the Agents API.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![mistralai 2.3+](https://img.shields.io/badge/mistralai-2.3%2B-FF7000?style=flat-square)](https://pypi.org/project/mistralai/)
-[![Works on Free Plan](https://img.shields.io/badge/works%20on-free%20plan-22c55e?style=flat-square)](https://console.mistral.ai)
+[![mistralai 2.8](https://img.shields.io/badge/mistralai-2.8-FF7000?style=flat-square)](https://pypi.org/project/mistralai/)
 [![Udemy Course](https://img.shields.io/badge/Udemy-Course-A435F0?style=flat-square&logo=udemy&logoColor=white)](https://www.udemy.com/user/jana-bergant/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/jana)
@@ -18,7 +17,7 @@
 |---|---|---|---|
 | 00 | Getting Started | 7 foundation scripts covering chat, reasoning, streaming, function calling, vision, and TTS | `mistral-small-latest`, `mistral-large-latest`, `voxtral-mini-tts-2603` |
 | 01 | Live Subtitling | Real-time browser subtitles and offline file transcription with diarization | `voxtral-mini-transcribe-realtime-2602`, `voxtral-mini-latest` |
-| 02 | Voice Assistant | Push to talk, hear the answer back. Voice cloning on the free plan. | Voxtral STT + TTS, `ref_audio` voice cloning, `mistral-small-latest` |
+| 02 | Voice Assistant | Push to talk, hear the answer back. Voice cloning via `ref_audio`. | Voxtral STT + TTS, `ref_audio` voice cloning, `mistral-small-latest` |
 | 03 | Interactive Voice Agent | Full-duplex conversation with continuous listening, barge-in, and function calls | Voxtral Realtime, `mistral-small-latest` (function calling) |
 | 04 | Dyslexia Homework Helper | Snap a homework photo, hear it explained in simple words | `mistral-ocr-latest`, `pixtral-12b-2409`, `mistral-small-latest`, Voxtral TTS |
 | 05 | Multi-Agent Assistant | Complex tasks routed to specialist agents: research, code, writing | Mistral Agents API, `mistral-medium-latest`, built-in connectors |
@@ -29,7 +28,7 @@
 
 - **Open weights**: key models are publicly released. You can audit, fine-tune, and self-host.
 - **EU sovereignty**: data processed in Europe, GDPR-native, built for compliance-sensitive use cases.
-- **Free plan with real capabilities**: every project in this repo runs on Mistral's Experiment plan. No credit card, no toy examples.
+- **Runs with a standard API key**: every project in this repo runs with a Mistral API key — no toy examples. Check Mistral's current pricing page for what your account includes.
 - **Full voice stack in one SDK**: realtime STT, offline STT, TTS with 30+ voices, and voice cloning via `ref_audio`. One import covers all of it.
 - **Configurable reasoning**: same model, adjustable thinking depth. Set `reasoning_effort` to `"none"` for speed or `"high"` for hard problems.
 
@@ -49,7 +48,7 @@ This is not a type-along course. The focus is on architecture:
 
 - Python 3.10+
 - Node 18+ (for modules 03–05 React frontends)
-- A [Mistral AI account](https://console.mistral.ai), free plan is enough
+- A [Mistral AI account](https://console.mistral.ai) with an API key
 
 ---
 
@@ -143,7 +142,7 @@ Each module introduces one new capability and builds on everything before it.
 These apply across all projects:
 
 - **Vision**: images must be sent as base64. Mistral cannot fetch external URLs.
-- **Voice cloning**: uses `ref_audio` inline cloning on the free plan. `voices.create()` is paid-only.
+- **Voice cloning**: uses `ref_audio` inline cloning. Persistent voices via `voices.create()` depend on your plan — check Mistral's current pricing.
 - **STT model**: `voxtral-mini-transcribe-realtime-2602` for realtime; `voxtral-mini-latest` for offline
 - **Realtime extra**: install with `pip install mistralai[realtime]`. The base SDK does not include WebSocket support.
 - **Dev port**: `8765`. Port 8000 is commonly taken.

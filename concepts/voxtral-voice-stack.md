@@ -76,7 +76,7 @@ with open("output.mp3", "wb") as f:
     f.write(response.audio)
 ```
 
-**30+ built-in voices**, mostly French and English names. Full list in the [Mistral docs](https://docs.mistral.ai/capabilities/voxtral/).
+**30 built-in voices**, mostly French and English names. List them yourself with `client.audio.voices.list()` (the call this course teaches), or see Mistral's audio docs at [docs.mistral.ai/capabilities/audio/](https://docs.mistral.ai/capabilities/audio/) (link checked 2026-08-04).
 
 **Emotion steering**: describe delivery in the `input` text itself. "Say warmly and slowly: Welcome back." The model follows natural language cues.
 

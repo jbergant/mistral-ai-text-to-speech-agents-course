@@ -43,13 +43,8 @@ Labs are workspace-bound: Udemy's lab environments are Python 3.13 CLI / Jupyter
 
 ### Topics
 - Mistral AI overview: models, pricing, what sets them apart (open weights, MoE architecture, European sovereignty)
-- **Plans and pricing**: Experiment (free) vs Scale (paid) — what works on each plan
-  - Free plan: all API endpoints, built-in TTS voices, inline voice cloning (`ref_audio`), rate limited
-  - Free plan rate limits: ~1 req/sec, ~2 req/min per model, 500K tokens/min, 1B tokens/month
-  - Paid plan: higher rate limits (120+ req/min), persistent custom voices (`voices.create`), data not used for training
-  - Paid tiers auto-upgrade at $20, $100, $500, $2000 cumulative spend
+- **Plans and pricing**: where to check Mistral's current plans, prices, and rate limits (they change; the course does not restate numbers)
   - Tip: if you hit rate limits during exercises, just wait a few seconds and retry
-  - Note: everything in this course works on the free plan
 - Account setup and API key
 - First API calls with the Mistral Python SDK
 - Model selection guide: when to use Small 4 vs. Large 3 vs. specialized models
@@ -118,8 +113,8 @@ A turn-based voice assistant: speak a question, see the transcript, hear a natur
 
 ### Key concepts taught
 - Voxtral TTS API: voices, languages, voice cloning
-- Zero-shot voice cloning via `ref_audio` (works on free plan, no persistent voice needed)
-- Free vs paid cloning: `ref_audio` (inline, free) vs `voices.create()` (persistent, paid plan)
+- Zero-shot voice cloning via `ref_audio` (inline, no persistent voice needed)
+- Inline vs persistent cloning: `ref_audio` (per-request) vs `voices.create()` (persistent; availability depends on your plan)
 - Turn-based voice interaction design (state machine: idle → listening → thinking → speaking)
 - The STT → LLM → TTS pipeline — three Mistral API calls chained together
 - Prompt engineering for voice-friendly responses (short, clear, speakable)
@@ -276,7 +271,7 @@ This is the capstone that shows Mistral's full platform, not just individual mod
 - Real cost breakdown: what each project in this course would cost at 1K / 10K / 100K users
 - Cost optimization: model selection (Small 4 vs Large 3), batching, caching, reasoning_effort routing
 - Deployment options: Mistral API (La Plateforme), self-hosting on GPU servers, edge deployment with Ministral
-- **Rate limits in detail**: free plan (~1 RPS, ~2 RPM per model) vs paid tiers (auto-upgrade at $20/$100/$500/$2000)
+- **Rate limits in detail**: how to find your account's current numbers (the Limits page in the Mistral console)
 - API key management, rate limits, and monitoring in production
 - Where Mistral is heading: Forge, Leanstral, edge deployment
 

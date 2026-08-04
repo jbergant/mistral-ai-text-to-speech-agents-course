@@ -67,7 +67,7 @@ print("#" * 60)
 
 simple_prompt = "What is the capital of France?"
 
-for effort in ["none", "low", "high"]:
+for effort in ["none", "high"]:
     response, elapsed = call_with_reasoning(simple_prompt, effort)
     print_response(response, elapsed, effort)
     print("\n" * 2)

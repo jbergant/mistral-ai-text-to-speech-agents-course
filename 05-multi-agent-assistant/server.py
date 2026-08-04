@@ -224,9 +224,13 @@ def parse_outputs(outputs):
                         except Exception as e:
                             events.append({"type": "error", "message": f"Failed to download: {e}"})
                     elif chunk_type == "image_url":
+                        image_url = getattr(chunk, "image_url", "")
+                        if not isinstance(image_url, str):
+                            # newer SDKs may wrap the URL in an object
+                            image_url = getattr(image_url, "url", "")
                         events.append({
                             "type": "image",
-                            "data": getattr(chunk, "image_url", ""),
+                            "data": image_url,
                             "name": "chart",
                         })
 

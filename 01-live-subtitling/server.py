@@ -206,7 +206,7 @@ async def websocket_endpoint(ws: WebSocket):
                 elif isinstance(event, TranscriptionStreamLanguage):
                     await ws.send_json({
                         "type": "language",
-                        "language": event.language if hasattr(event, "language") else str(event),
+                        "language": event.audio_language if hasattr(event, "audio_language") else str(event),
                     })
 
                 elif isinstance(event, RealtimeTranscriptionError):

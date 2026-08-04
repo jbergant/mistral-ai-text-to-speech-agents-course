@@ -55,7 +55,7 @@ The goal is to understand what you're building and why, not to copy-paste code.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| HTTP 429 or 503 | Free plan rate limit hit | Wait 2–3 seconds and retry. Scripts have built-in backoff. |
+| HTTP 429 or 503 | Rate limit hit | Wait 2–3 seconds and retry. Scripts have built-in backoff. |
 | `WebSocketError` on connect | Missing `[realtime]` extra | `pip install "mistralai[realtime]"` |
 | `ImportError: RunContext` | Missing `[agents]` extra | `pip install "mistralai[agents]"` |
 | STT WebSocket disconnects immediately | Wrong audio format | Must be PCM16, 16 kHz, mono. Check `AudioFormat(encoding="pcm_s16le", sample_rate=16000)` |
@@ -69,4 +69,4 @@ See the [`concepts/`](concepts/) directory for:
 - [Mistral models, which to use when](concepts/mistral-models.md)
 - [Voxtral voice stack: STT, TTS, voice cloning](concepts/voxtral-voice-stack.md)
 - [Agents API and MCP](concepts/agents-and-mcp.md)
-- [Free plan guide: rate limits and what's included](concepts/free-plan-guide.md)
+- [Plans and limits guide: where to check the current numbers](concepts/free-plan-guide.md)

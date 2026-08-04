@@ -15,13 +15,13 @@ As a developer following this course, I understand how to define agents, configu
 ## Required stack
 - Frontend: React (Vite) web app with agent handoff visualization.
 - Backend: Python (FastAPI) orchestration service on port **8765**.
-- Mistral SDK: `pip install "mistralai[agents]>=2.3.0"` (the `[agents]` extra is required for MCP/RunContext support).
+- Mistral SDK: `pip install "mistralai[agents]==2.8.0"` (the `[agents]` extra is required for MCP/RunContext support; version verified against the live API on 2026-08-03).
 - Import: `from mistralai.client import Mistral`
 - Client init: `client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])`
 - Agents: Mistral Agents API — create agents with `client.beta.agents.create()`, start conversations with `client.beta.conversations.start()`, continue with `client.beta.conversations.append()`.
 - Models: `model="mistral-medium-latest"` for all agents.
 - Built-in tools: `web_search`, `code_interpreter`, `image_generation` — passed via `tools` parameter when creating agents.
-- MCP: at least one external tool connected via Model Context Protocol.
+- MCP: not implemented in v1 (see "MCP tool integration" below) — the three built-in tools cover the demo scenarios.
 
 ## Required features
 ### Agent definitions
@@ -43,7 +43,7 @@ As a developer following this course, I understand how to define agents, configu
 - **Image generation**: Creative agent generates images using FLUX via the built-in connector.
 
 ### MCP tool integration
-- Not implemented in v1. The four built-in connectors (web search, code interpreter, image generation) plus the Writer agent cover the demo scenarios. MCP integration is a nice-to-have for a future version.
+- Not implemented in v1. The three built-in connectors (web search, code interpreter, image generation) plus the Writer agent cover the demo scenarios. MCP integration is a nice-to-have for a future version.
 
 ### Conversation management
 - Every message uses `conversations.start()` with the Router agent — this ensures correct routing on every turn. Do NOT use `conversations.append()` for follow-ups (it stays with the last active agent, not the Router, and does not accept `agent_id`).
@@ -269,4 +269,4 @@ project-5-multi-agent-assistant/
 - `.env.example` with `MISTRAL_API_KEY=your-api-key-here`.
 
 ## Build notes for coding agent
-Start with the router agent responding to simple questions directly. Then add one specialist at a time: web search first (easiest to verify), then code execution (most visual), then image generation, then writer. The handoff mechanism is the core learning — make sure it is explicit and well-logged, not hidden behind abstractions. Run the server on port 8765 (port 8000 is taken). Create all agents at server startup via lifespan handler and delete them on shutdown. Use `client.beta.agents.create()` for agents, `client.beta.conversations.start()` for all messages (do NOT use `.append()` — it stays with the last agent and breaks routing). The param is `tools=` not `connectors=`, and the code execution tool is `"code_interpreter"` not `"code_execution"`. Image generation uses FLUX via Mistral platform (works on free plan with rate limits). All agents use `model="mistral-medium-latest"`. Agent descriptions must include explicit capability boundaries ("Do NOT use for X") to prevent routing confusion.
+Start with the router agent responding to simple questions directly. Then add one specialist at a time: web search first (easiest to verify), then code execution (most visual), then image generation, then writer. The handoff mechanism is the core learning — make sure it is explicit and well-logged, not hidden behind abstractions. Run the server on port 8765 (port 8000 is taken). Create all agents at server startup via lifespan handler and delete them on shutdown. Use `client.beta.agents.create()` for agents, `client.beta.conversations.start()` for all messages (do NOT use `.append()` — it stays with the last agent and breaks routing). The param is `tools=` not `connectors=`, and the code execution tool is `"code_interpreter"` not `"code_execution"`. Image generation runs via the Mistral platform. All agents use `model="mistral-medium-latest"`. Agent descriptions must include explicit capability boundaries ("Do NOT use for X") to prevent routing confusion.
