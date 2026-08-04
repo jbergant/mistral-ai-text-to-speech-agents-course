@@ -67,7 +67,7 @@ def create_agents():
     creative = client.beta.agents.create(
         model="mistral-medium-latest",
         name="Creative Agent",
-        description="Generates images and artwork from text descriptions using FLUX. Use for illustrations, artwork, logos, portraits, scenes, or any creative visual content. This is the ONLY agent that can generate images.",
+        description="Generates images and artwork from text descriptions. Use for illustrations, artwork, logos, portraits, scenes, or any creative visual content. This is the ONLY agent that can generate images.",
         instructions=(
             "You are a creative specialist who generates images. When asked to create "
             "visual content, formulate a detailed, descriptive prompt for the image "
@@ -100,7 +100,7 @@ def create_agents():
             "Analyze each user request and decide the best approach:\n\n"
             "- For calculations, math, charts, graphs, or data analysis → Data Analyst Agent (has code_interpreter — can run Python)\n"
             "- For questions needing CURRENT information from the internet → Research Agent (has web_search)\n"
-            "- For generating images or artwork → Creative Agent (has image_generation via FLUX)\n"
+            "- For generating images or artwork → Creative Agent (has image_generation)\n"
             "- For writing, summarizing, or formatting text → Writer Agent\n"
             "- For simple greetings or general knowledge → respond directly\n\n"
             "IMPORTANT routing rules:\n"
@@ -298,7 +298,7 @@ async def chat(request: Request):
 
             # Save to history
             assistant_text = " ".join(
-                e.get("content", "")[:200] for e in events if e.get("type") == "text"
+                e.get("content", "")[:4000] for e in events if e.get("type") == "text"
             )
             session["history"].append({"user": message, "assistant": assistant_text})
 
