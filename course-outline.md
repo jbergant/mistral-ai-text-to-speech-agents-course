@@ -147,7 +147,7 @@ This is where voice cloning lands — the "wow" moment of the course. Students c
 
 ## Module 4: Advanced Voice — Interactive Agents
 **Project 3**: Interactive Voice Agent with Barge-In
-**Duration**: ~2.5 hours
+**Duration**: ~1.5 hours (4 videos + lab + assignment)
 
 ### What students build
 A full-duplex conversational agent that listens continuously, manages turns dynamically, speaks back, and handles interruption — the user can cut off the agent mid-sentence and it pivots cleanly.
@@ -174,7 +174,7 @@ This is the technically hardest voice project and teaches real-world patterns fo
 
 ### Hands-on practice
 **Labs:**
-- After V29 — *Function-calling tool-use loop with transcribed input* (guided challenge, Jupyter — pre-supplied transcripts in place of mic capture; the realtime+barge-in parts of V25/V28 stay in the assignment, since the workspace can't run a browser audio loop)
+- After V28 — *Function-calling tool-use loop with transcribed input* (guided challenge, Jupyter — pre-supplied transcripts in place of mic capture; the realtime+barge-in parts of V25/V28 stay in the assignment, since the workspace can't run a browser audio loop)
 
 **Assignment:** *Build the Interactive Voice Agent with your AI coding tool* — solution video is V27. Students submit a screenshot showing a barge-in moment + verification questions on the VAD config and the function-calling-from-voice glue code.
 
@@ -182,7 +182,7 @@ This is the technically hardest voice project and teaches real-world patterns fo
 
 ## Module 5: Vision, OCR, and Accessibility
 **Project 4**: Dyslexia Homework Helper
-**Duration**: ~2.5 hours
+**Duration**: ~1.5 hours (4 videos + labs + assignment)
 
 ### What students build
 A voice-first homework helper for kids with dyslexia. Take a photo of a worksheet → OCR + vision extracts content → LLM explains it simply → TTS reads it aloud in a familiar voice. Follow-up questions via voice, no typing required.
@@ -212,7 +212,7 @@ This is the heart of the course. It uses 5 Mistral capabilities in one app, it h
 ### Hands-on practice
 **Labs:**
 - After V35 — *Extract text + describe a worksheet* (follow-along, Jupyter — OCR + Vision merge)
-- After V36 — *Route a prompt by `reasoning_effort`* (guided challenge, Jupyter — read content, decide effort, run two ways, compare)
+- After V35 — *Route a prompt by `reasoning_effort`* (guided challenge, Jupyter — read content, decide effort, run two ways, compare)
 
 **Assignment:** *Build the Dyslexia Homework Helper with your AI coding tool* — solution video is V34. Students submit a screenshot of the helper reading a worksheet + verification questions on the OCR/Vision merge and the reasoning-effort routing.
 
@@ -220,7 +220,7 @@ This is the heart of the course. It uses 5 Mistral capabilities in one app, it h
 
 ## Module 6: Multi-Agent Systems — The Capstone
 **Project 5**: Multi-Agent Personal Assistant
-**Duration**: ~3 hours
+**Duration**: ~1.5 hours (4 videos + labs + assignment)
 
 ### What students build
 A multi-agent assistant where specialized agents (researcher, data analyst, writer, creative) collaborate through handoffs to handle complex requests. Connected to external tools via MCP.
@@ -250,7 +250,7 @@ This is the capstone that shows Mistral's full platform, not just individual mod
 ### Hands-on practice
 **Labs:**
 - After V42 — *Two agents with a router — trigger a visible handoff* (follow-along, Jupyter)
-- After V43 — *Web search connector + add one MCP tool* (guided challenge, Jupyter)
+- After V42 — *Web search connector + add one MCP tool* (guided challenge, Jupyter)
 
 **Assignment:** *Build the Multi-Agent Personal Assistant with your AI coding tool* — solution video is V41. Students submit a screenshot of a handoff chain + verification questions on the agent definitions and handoff rules.
 
@@ -301,7 +301,7 @@ This is the capstone that shows Mistral's full platform, not just individual mod
 **Total projects**: 5
 **Total labs**: ~14 in-course labs (Jupyter / Python CLI), 5–10 min each
 **Total assignments**: 5 (one per project) — students build the project from the spec with their AI coding tool
-**Estimated total course duration**: ~10-11 hours (~49 videos) + optional ~2 hours of lab practice + ~7 hours of assignments
+**Estimated total course duration**: ~5 hours (~41 videos) + optional ~2 hours of lab practice + ~7 hours of assignments
 **Teaching approach**: Spec-driven — students use AI coding tools to build from specs, videos deep-dive into Mistral-specific code only, labs reinforce single capabilities, assignments apply everything to a project
 **Mistral features covered**: Voxtral STT, Voxtral TTS (voice cloning, multilingual, emotion), OCR, Vision/Pixtral, LLM (Small 4, Large 3), configurable reasoning, function calling, Agents API, MCP, built-in connectors (web search, code execution, image generation)
 **Student deliverables per project**: Student-facing spec (for AI coding tools) + understanding of Mistral-specific code + a built app submitted as the assignment
