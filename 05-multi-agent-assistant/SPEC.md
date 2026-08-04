@@ -98,11 +98,14 @@ As a developer following this course, I understand how to define agents, configu
 - Generated image is displayed in the conversation.
 
 ### Multi-step flow
-- User makes a complex request requiring multiple agents.
-- Router plans the sequence of handoffs.
-- Each agent completes its subtask and returns to router.
-- Router synthesizes all outputs into a coherent final response.
-- The full chain is visible in the UI.
+- A multi-agent result builds across one conversation: each turn goes to the Router, which picks
+  the right specialist for that turn, and the prepended history carries the data forward.
+- Example: a research turn (Research Agent), then a chart turn (Data Analyst reuses the researched
+  numbers without re-asking), then a report turn (Writer pulls it together).
+- Every handoff is visible in the UI as it happens, and the sidebar chain shows each turn's route.
+- Note: the Router may also chain several handoffs inside a single request — the API executes
+  chains server-side — but current routing usually resolves a compound request with one specialist,
+  so do not build the demo on single-request chaining.
 
 ## Suggested architecture
 ### Frontend
@@ -134,16 +137,34 @@ As a developer following this course, I understand how to define agents, configu
 - User can ask a research question and see the web search agent activated.
 - User can request data analysis and see Python code executed with chart output.
 - User can request image generation and see the generated image.
-- User can make a complex multi-agent request and see the handoff chain execute.
+- User can get a multi-agent result across one conversation — a research turn, a chart turn, a report turn — with every handoff visible.
 - Conversation context persists across multiple turns (via history prepended to each new `conversations.start()`).
 - Agent handoff chain is visible in the UI.
 - Streaming responses work for all agent types.
 
+## Definition of done
+- `pip install -r requirements.txt` succeeds in a fresh virtual environment; `python server.py` starts and prints five agent ids; `GET /api/health` returns `{"status":"ok","agents":5}`.
+- Every step of "How to verify done" below passes, in order, in one session.
+- No unhandled traceback in the server log during the verification run.
+- Stopping the server deletes all five agents — no orphaned agents remain on your Mistral account.
+- No files changed outside this project's folder, and no dependencies beyond requirements.txt.
+
+## How to verify done
+Run the backend and frontend, then send these prompts in order. Each step names what must be visible; a step without its named result is a fail.
+1. Health: `curl http://localhost:8765/api/health` returns `{"status":"ok","agents":5}`.
+2. "Hey! What can you help me with?" — only the Router row activates; the handoff chain shows Router alone; the reply describes the team.
+3. "How much funding did European AI startups raise so far this year?" — a Router → Research handoff pill, a `web_search` tool pill, and an answer ending in a Sources list with links.
+4. "Generate an illustration of a cozy home office with a cat sleeping on the desk next to a laptop. Warm lighting, watercolor style." — a Router → Creative pill, an `image_generation` pill, an image rendered inline.
+5. Click "+ New Chat", then: "Research the average salary for AI engineers in the top five European tech hubs." — Router → Research, per-city salary figures.
+6. "Now create a bar chart comparing all five of those salaries." — Router → Data Analyst, a `code_interpreter` pill, and a chart whose five values match step 5's figures, without the agent asking for the data again. Say "bar chart", not "chart image" — see SDK gotchas.
+7. "Summarize everything we found into a short report I could send to someone." — Router → Writer, a structured report reusing step 5's data.
+
+Steps 3–7 call the live Mistral API, so the exact texts and figures differ on every run; the named pills, panels, and artifacts must not.
+
 ## Quality targets
-- Routing accuracy: the right agent should handle the right task at least 80% of the time.
-- Handoff visibility: users should never be confused about which agent is working.
-- Response quality should noticeably benefit from specialization — the data analyst should produce better charts than a generic model, the writer should produce better prose.
-- Latency: individual agent responses should feel snappy. Multi-agent chains will naturally take longer but progress should be visible.
+- Routing: the six verification prompts (steps 2–7) each activate the intended agent — at least five of six on any single run.
+- Handoff visibility: every handoff appears as a pill in the conversation and as an entry in the sidebar chain when it happens.
+- Progress: after sending a prompt, the first status event appears in the UI within two seconds.
 
 ## SDK patterns
 ```python
@@ -173,7 +194,7 @@ creative_agent = client.beta.agents.create(
     name="Creative Agent",
     description="Generates images using FLUX.",
     instructions="You are a creative specialist...",
-    tools=[{"type": "image_generation"}]  # FLUX via Mistral platform, free with limits
+    tools=[{"type": "image_generation"}]  # FLUX via Mistral platform
 )
 
 # Router with handoffs — create after specialists so IDs are available
@@ -243,6 +264,7 @@ client.beta.agents.delete(agent_id=router_agent.id)
 - **`conversations.append()` does NOT accept `agent_id`**: There is no way to force routing back to the Router on append. The workaround: always use `conversations.start()` with the Router and prepend conversation history as text context (last 6 turns).
 - **Agent descriptions control routing quality**: The Router uses agent descriptions to decide handoffs. Generic descriptions cause misrouting (e.g., "statistics" in Research description causes math requests to go to Research instead of Data Analyst). Include explicit capability boundaries: "Do NOT use for X" and "This is the ONLY agent that can Y."
 - **`message.output` content can be a string or list**: Handle both `isinstance(content, str)` and `isinstance(content, list)` cases.
+- **The word "image" in a chart request routes to the Creative agent**: it will paint a picture of a chart with invented numbers. Ask for "a bar chart", not "a chart image". (Verified 2026-08-04.)
 
 ## Suggested file structure
 ```
@@ -269,4 +291,4 @@ project-5-multi-agent-assistant/
 - `.env.example` with `MISTRAL_API_KEY=your-api-key-here`.
 
 ## Build notes for coding agent
-Start with the router agent responding to simple questions directly. Then add one specialist at a time: web search first (easiest to verify), then code execution (most visual), then image generation, then writer. The handoff mechanism is the core learning — make sure it is explicit and well-logged, not hidden behind abstractions. Run the server on port 8765 (port 8000 is taken). Create all agents at server startup via lifespan handler and delete them on shutdown. Use `client.beta.agents.create()` for agents, `client.beta.conversations.start()` for all messages (do NOT use `.append()` — it stays with the last agent and breaks routing). The param is `tools=` not `connectors=`, and the code execution tool is `"code_interpreter"` not `"code_execution"`. Image generation runs via the Mistral platform. All agents use `model="mistral-medium-latest"`. Agent descriptions must include explicit capability boundaries ("Do NOT use for X") to prevent routing confusion.
+Start with the router agent responding to simple questions directly. Then add one specialist at a time: web search first (easiest to verify), then code execution (most visual), then image generation, then writer. The handoff mechanism is the core learning — make sure it is explicit and well-logged, not hidden behind abstractions. Run the server on port 8765 (port 8000 is taken). Create all agents at server startup via lifespan handler and delete them on shutdown. Use `client.beta.agents.create()` for agents, `client.beta.conversations.start()` for all messages (do NOT use `.append()` — it stays with the last agent and breaks routing). The param is `tools=` not `connectors=`, and the code execution tool is `"code_interpreter"` not `"code_execution"`. Image generation runs via the Mistral platform. All agents use `model="mistral-medium-latest"`. Agent descriptions must include explicit capability boundaries ("Do NOT use for X") to prevent routing confusion. When you believe the build is done, run every step of "How to verify done" yourself and iterate until each passes — only then report done.
