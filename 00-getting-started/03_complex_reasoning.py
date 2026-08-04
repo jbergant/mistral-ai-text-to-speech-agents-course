@@ -1,7 +1,7 @@
 """
 Exercise 3b: Configurable Reasoning — Complex Puzzle
 ====================================================
-Run a logic puzzle at none / low / high effort. On `high`, the response
+Run a logic puzzle at none / high effort. On `high`, the response
 contains explicit thinking blocks before the final answer.
 """
 

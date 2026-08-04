@@ -29,9 +29,8 @@ A set of small, runnable scripts that demonstrate each core Mistral capability. 
 
 ### Exercise 3: Configurable reasoning
 - Send a simple question with `reasoning_effort: "none"` — fast, direct answer.
-- Send the same question with `reasoning_effort: "low"` — brief reasoning.
 - Send a complex math/logic problem with `reasoning_effort: "high"` — full chain-of-thought.
-- Compare the responses, latency, and token usage across all three levels.
+- Compare the responses, latency, and token usage across both levels.
 - Key takeaway: one model, one API, adjustable thinking depth.
 
 ### Exercise 4: Streaming responses

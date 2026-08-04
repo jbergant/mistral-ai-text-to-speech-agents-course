@@ -78,7 +78,7 @@ python 02_model_comparison.py
 
 ## Exercise 3: Configurable Reasoning (`03_configurable_reasoning.py`)
 
-One model, three reasoning depths — `none`, `low`, `high`.
+One model, two reasoning depths — `none`, `high`.
 
 ### How to test
 
@@ -89,20 +89,19 @@ python 03_configurable_reasoning.py
 ### What it does
 
 **Part 1** — simple question: "What is the capital of France?"
-- Runs with `reasoning_effort="none"`, `"low"`, and `"high"`
-- For a simple factual question, all three give the same answer
+- Runs with `reasoning_effort="none"` and `"high"`
+- For a simple factual question, both give the same answer
 - But token usage and latency increase with reasoning depth
 
 **Part 2** — complex problem: the classic fox/chicken/grain river crossing puzzle
 - `none`: may give an incorrect or shallow answer
-- `low`: better reasoning but might miss edge cases
 - `high`: full chain-of-thought with `[THINKING]` blocks visible in output
 
 ### What to look for
 
 - `reasoning_effort="high"` returns structured content: `[THINKING]` blocks (the model's reasoning) followed by `[ANSWER]` (the final response)
 - The thinking blocks show step-by-step reasoning for the river crossing
-- Latency increases significantly from none → low → high
+- Latency increases significantly from none to high
 - Token usage jumps with high reasoning (thinking tokens count)
 - Has retry logic with exponential backoff for intermittent 503 errors
 

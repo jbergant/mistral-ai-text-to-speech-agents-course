@@ -15,7 +15,7 @@ Seven standalone Python scripts covering the full Mistral API surface: chat comp
 ## Key Concepts
 
 - **Model selection**: `mistral-small-latest` vs `mistral-large-latest`. Cost vs quality trade-off.
-- **Configurable reasoning**: `reasoning_effort="none"` | `"low"` | `"high"`. Same model, different thinking depth.
+- **Configurable reasoning**: `reasoning_effort="none"` | `"high"`. Same model, different thinking depth.
 - **Streaming**: tokens arrive as they're generated; time-to-first-token matters for UX
 - **Function calling**: the model decides when to call your tools and with what arguments
 - **Vision**: images go in as base64. Mistral doesn't fetch external URLs.
@@ -62,7 +62,7 @@ Each script prints its output to the terminal. Script 07 writes an MP3 file to `
 |---|---|
 | `01_first_api_call.py` | Basic chat completion. Prints response and token usage. |
 | `02_model_comparison.py` | Same prompt to Small and Large. Compare quality, latency, cost. |
-| `03_configurable_reasoning.py` | `reasoning_effort` at none / low / high on the same math problem |
+| `03_configurable_reasoning.py` | `reasoning_effort` at none / high on the same math problem |
 | `04_streaming.py` | Streams tokens and measures time-to-first-token |
 | `05_function_calling.py` | Full tool-use loop: weather + time tools, model calls them |
 | `06_vision.py` | Sends a base64-encoded image and asks questions about it |

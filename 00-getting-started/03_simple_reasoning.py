@@ -1,7 +1,7 @@
 """
 Exercise 3a: Configurable Reasoning — Simple Question
 =====================================================
-Run the same trivia question at none / low / high effort and compare.
+Run the same trivia question at none / high effort and compare.
 """
 
 import os

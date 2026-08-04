@@ -101,7 +101,6 @@ print("TAKEAWAY")
 print("=" * 60)
 print("""
 - reasoning_effort="none": Fastest, cheapest. Good for simple factual questions.
-- reasoning_effort="low":  Brief reasoning. Good for moderate tasks.
 - reasoning_effort="high": Full chain-of-thought. Best for math, logic, complex problems.
 
 This is unique to Mistral — one model, one API call, adjustable depth.
